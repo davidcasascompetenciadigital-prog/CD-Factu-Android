@@ -337,6 +337,13 @@ public class Data {
                 f.cobros = getCobros(id);
                 f.desgloseIva = desgloseFromLineas(f.lineas);
                 f.qrPayload = getQrPayload(id);
+                if (f.facturaOriginalId != null && f.facturaOriginalId > 0) {
+                    Factura orig = getFactura(f.facturaOriginalId);
+                    if (orig != null) {
+                        f.facturaOriginalNumero = orig.numero;
+                        f.facturaOriginalFecha = orig.fechaEmision;
+                    }
+                }
                 return f;
             }
         } finally {
@@ -469,7 +476,17 @@ public class Data {
     }
 
     public int countFacturasYear(String year) {
-        Cursor c = db().rawQuery("SELECT COUNT(*) FROM facturas WHERE substr(fecha_emision,1,4)=?",
+        Cursor c = db().rawQuery("SELECT COUNT(*) FROM facturas WHERE substr(fecha_emision,1,4)=? AND (factura_original_id IS NULL OR factura_original_id=0)",
+                new String[]{year});
+        try {
+            return c.moveToFirst() ? c.getInt(0) : 0;
+        } finally {
+            c.close();
+        }
+    }
+
+    public int countRectificativasYear(String year) {
+        Cursor c = db().rawQuery("SELECT COUNT(*) FROM facturas WHERE substr(fecha_emision,1,4)=? AND factura_original_id IS NOT NULL",
                 new String[]{year});
         try {
             return c.moveToFirst() ? c.getInt(0) : 0;
@@ -497,7 +514,18 @@ public class Data {
         Cliente cli = getCliente(clienteId);
         String fecha = (f.fechaEmision == null || f.fechaEmision.isEmpty()) ? Formats.today() : f.fechaEmision;
         String year = fecha.substring(0, 4);
-        int seq = countFacturasYear(year) + 1;
+        int seq;
+        boolean esRect = (f.facturaOriginalId != null && f.facturaOriginalId > 0);
+        if (esRect) {
+            seq = countRectificativasYear(year) + 1;
+            Factura orig = getFactura(f.facturaOriginalId);
+            if (orig != null) {
+                f.facturaOriginalNumero = orig.numero;
+                f.facturaOriginalFecha = orig.fechaEmision;
+            }
+        } else {
+            seq = countFacturasYear(year) + 1;
+        }
         String numero = year + "-" + String.format(Locale.US, "%06d", seq);
         String hashAnterior = lastHash();
         String nifEmisor = emp.nif == null ? "" : emp.nif;
@@ -731,6 +759,16 @@ public class Data {
             return false;
         } finally {
             db.endTransaction();
+        }
+    }
+
+    public String getRectificativaNumero(long originalId) {
+        Cursor c = db().rawQuery("SELECT numero FROM facturas WHERE factura_original_id=? ORDER BY id DESC LIMIT 1",
+                new String[]{String.valueOf(originalId)});
+        try {
+            return c.moveToFirst() ? str(c, "numero") : null;
+        } finally {
+            c.close();
         }
     }
 

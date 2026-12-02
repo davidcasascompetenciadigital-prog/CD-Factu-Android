@@ -120,6 +120,9 @@ public class FacturaViewActivity extends BaseActivity {
         } else if ("rectificada".equals(factura.estado)) {
             etiqueta = "Rectificada";
             color = 0xFF1565C0;
+        } else if (factura.facturaOriginalId != null && factura.facturaOriginalId > 0) {
+            etiqueta = "Rectificativa";
+            color = 0xFF6A1B9A;
         } else if ("pagada".equals(factura.estadoCobro)) {
             etiqueta = "Pagada";
             color = 0xFF2E7D32;
@@ -140,9 +143,6 @@ public class FacturaViewActivity extends BaseActivity {
         btnRectificar.setEnabled(!anulada && !"rectificada".equals(factura.estado));
         if ("rectificada".equals(factura.estado)) {
             btnRectificar.setVisibility(View.GONE);
-        }
-        if (factura.facturaOriginalId != null && factura.facturaOriginalId > 0) {
-            lblHash.setText(lblHash.getText() + "  ·  Rectificativa de factura #" + factura.facturaOriginalId);
         }
 
         linesContainer.removeAllViews();
@@ -196,6 +196,13 @@ public class FacturaViewActivity extends BaseActivity {
             imgQr.setVisibility(View.GONE);
         }
         lblHash.setText(factura.hashRegistro == null ? "" : "Hash: " + factura.hashRegistro);
+        if (factura.facturaOriginalId != null && factura.facturaOriginalId > 0) {
+            String ref = "Rectificativa de la factura Nº " + (factura.facturaOriginalNumero != null ? factura.facturaOriginalNumero : factura.facturaOriginalId);
+            lblHash.setText(lblHash.getText() + "\n" + ref);
+        } else if ("rectificada".equals(factura.estado)) {
+            String rectNum = data.getRectificativaNumero(factura.id);
+            if (rectNum != null) lblHash.setText(lblHash.getText() + "\nRectificada por la factura Nº " + rectNum);
+        }
     }
 
     private File pdfFile() {

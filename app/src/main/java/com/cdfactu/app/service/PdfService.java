@@ -119,6 +119,7 @@ public final class PdfService {
             startPage();
             drawEmpresa();
             drawFacturaCabecera();
+            drawRectificativa();
             drawCliente();
             drawLineas();
             drawDesgloseYtotales();
@@ -220,6 +221,26 @@ public final class PdfService {
             y += lh(pTitle) + 2;
             text("Fecha: " + Formats.human(f.fechaEmision), pText, M, y);
             y += lh(pText) + 6;
+        }
+
+        private void drawRectificativa() {
+            if (f.facturaOriginalId == null || f.facturaOriginalId <= 0) return;
+            ensure(40);
+            text("FACTURA RECTIFICATIVA", pSection, M, y);
+            y += lh(pSection) + 2;
+            if (f.tipoRectificativa != null) {
+                text("Tipo: " + f.tipoRectificativa + (f.metodoRectificativa != null ? " - Método: " + (f.metodoRectificativa.equals("S") ? "sustitución" : "diferencias") : ""), pText, M, y);
+                y += lh(pText) + 1;
+            }
+            if (f.facturaOriginalNumero != null) {
+                text("Rectifica a la factura Nº " + f.facturaOriginalNumero
+                        + (f.facturaOriginalFecha != null ? " de fecha " + Formats.human(f.facturaOriginalFecha) : ""), pText, M, y);
+                y += lh(pText) + 1;
+            }
+            if (f.motivoRectificacion != null && !f.motivoRectificacion.isEmpty()) {
+                y = paragraph("Motivo: " + f.motivoRectificacion, pText, M, y, PW - 2 * M);
+            }
+            y += 6;
         }
 
         private void drawCliente() {
