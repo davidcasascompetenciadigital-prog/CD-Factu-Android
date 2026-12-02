@@ -1,0 +1,261 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="16dp">
+
+        <TextView
+            style="@style/Label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/cliente"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingTop="4dp"
+            android:paddingBottom="10dp">
+
+            <TextView
+                android:id="@+id/lbl_cliente"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="Ningún cliente seleccionado"
+                android:textColor="@color/black"
+                android:textSize="15sp" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_elegir_cliente"
+                style="@style/Widget.CDFactu.Button.Outlined"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/elegir_cliente" />
+        </LinearLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.CDFactu.TextInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/fecha_emision">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_fecha"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:clickable="true"
+                android:focusable="false"
+                android:inputType="none" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="4dp"
+            android:layout_marginBottom="10dp"
+            android:background="@color/divider" />
+
+        <TextView
+            style="@style/Label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:text="@string/lineas"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/lines_container"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingBottom="10dp">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_add_linea"
+                style="@style/Widget.CDFactu.Button.Outlined"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:text="@string/anadir_linea" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn_add_producto"
+                style="@style/Widget.CDFactu.Button.Outlined"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/anadir_desde_producto" />
+        </LinearLayout>
+
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.CDFactu.TextInput"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:hint="@string/irpf">
+
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/et_irpf"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:inputType="numberDecimal"
+                android:text="0" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_totals"
+            android:orientation="vertical"
+            android:padding="12dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView style="@style/Value" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/base_imponible" />
+                <TextView android:id="@+id/lbl_base" style="@style/Value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.00 €" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+                <TextView style="@style/Value" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/total_iva" />
+                <TextView android:id="@+id/lbl_iva" style="@style/Value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.00 €" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal">
+                <TextView style="@style/TotalsValue" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/total_factura" />
+                <TextView android:id="@+id/lbl_total" style="@style/TotalsValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.00 €" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/row_recargo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:visibility="gone">
+                <TextView style="@style/Value" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/recargo_equivalencia" />
+                <TextView android:id="@+id/lbl_recargo" style="@style/Value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.00 €" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/row_irpf"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:visibility="gone">
+                <TextView style="@style/Value" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/irpf" />
+                <TextView android:id="@+id/lbl_irpf" style="@style/Value" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.00 €" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:orientation="horizontal">
+                <TextView style="@style/TotalsValue" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="@string/total_a_pagar" />
+                <TextView android:id="@+id/lbl_pagar" style="@style/TotalsValue" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0.00 €" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <View
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="12dp"
+            android:layout_marginBottom="10dp"
+            android:background="@color/divider" />
+
+        <TextView
+            style="@style/Label"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp"
+            android:text="@string/estado_cobro_inicial"
+            android:textStyle="bold" />
+
+        <Spinner
+            android:id="@+id/sp_cobro"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:entries="@array/estados_cobro"
+            android:paddingBottom="6dp" />
+
+        <LinearLayout
+            android:id="@+id/cobro_extra"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:visibility="gone">
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.CDFactu.TextInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/importe_cobrado">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_importe_cobro"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:inputType="numberDecimal" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.CDFactu.TextInput"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:hint="@string/fecha_cobro">
+
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/et_fecha_cobro"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:clickable="true"
+                    android:focusable="false"
+                    android:inputType="none" />
+            </com.google.android.material.textfield.TextInputLayout>
+
+            <TextView
+                style="@style/Label"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginBottom="4dp"
+                android:text="@string/forma_pago" />
+
+            <Spinner
+                android:id="@+id/sp_forma"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:entries="@array/formas_pago"
+                android:paddingBottom="6dp" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_emitir"
+            style="@style/Widget.CDFactu.Button"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:text="@string/emitir_btn" />
+    </LinearLayout>
+</ScrollView>

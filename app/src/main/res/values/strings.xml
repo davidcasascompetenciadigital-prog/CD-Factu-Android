@@ -1,0 +1,147 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">CD Factu</string>
+
+    <!-- Generales -->
+    <string name="guardar">Guardar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="aceptar">Aceptar</string>
+    <string name="cerrar">Cerrar</string>
+    <string name="anadir">Añadir</string>
+    <string name="buscar">Buscar…</string>
+    <string name="sin_datos">No hay datos todavía.</string>
+
+    <!-- Menú principal -->
+    <string name="menu_empresa">Mis datos de empresa</string>
+    <string name="menu_empresa_sub">NIF, dirección, logo, Verifactu</string>
+    <string name="menu_clientes">Clientes</string>
+    <string name="menu_clientes_sub">Alta y gestión de clientes</string>
+    <string name="menu_productos">Productos</string>
+    <string name="menu_productos_sub">Catálogo y precios</string>
+    <string name="menu_emitir">Emitir factura</string>
+    <string name="menu_emitir_sub">Crear una nueva factura</string>
+    <string name="menu_facturas">Facturas emitidas</string>
+    <string name="menu_facturas_sub">Consultar, PDF y cobros</string>
+    <string name="menu_backup">Copias de seguridad</string>
+    <string name="menu_backup_sub">Copia, restauración y exportación</string>
+
+    <!-- Empresa -->
+    <string name="empresa_titulo">Datos de empresa</string>
+    <string name="nombre">Nombre</string>
+    <string name="nif">NIF</string>
+    <string name="direccion">Dirección</string>
+    <string name="cp">Código postal</string>
+    <string name="ciudad">Ciudad</string>
+    <string name="comunidad">Comunidad autónoma</string>
+    <string name="pais">País</string>
+    <string name="registro_mercantil">Registro mercantil</string>
+    <string name="notas">Notas</string>
+    <string name="logo">Logotipo</string>
+    <string name="elegir_logo">Elegir logotipo</string>
+    <string name="quitar_logo">Quitar logotipo</string>
+    <string name="verifactu">Verifactu</string>
+    <string name="verifactu_activo">Sistema verificable (VERI*FACTU)</string>
+    <string name="verifactu_modo">Modo</string>
+    <string name="recargo_equivalencia">Recargo de equivalencia</string>
+    <string name="recargo_equivalencia_activo">Aplicar recargo de equivalencia</string>
+    <string name="empresa_guardada">Datos de empresa guardados.</string>
+
+    <!-- Clientes -->
+    <string name="clientes_titulo">Clientes</string>
+    <string name="cliente_nuevo">Nuevo cliente</string>
+    <string name="cliente_editar">Editar cliente</string>
+    <string name="apellidos">Apellidos</string>
+    <string name="empresa_cliente">Empresa</string>
+    <string name="dni_cif">DNI / CIF</string>
+    <string name="telefono">Teléfono</string>
+    <string name="telefono_movil">Teléfono móvil</string>
+    <string name="email">Email</string>
+    <string name="cliente_guardado">Cliente guardado.</string>
+    <string name="cliente_eliminado">Cliente eliminado.</string>
+    <string name="confirmar_eliminar_cliente">¿Eliminar este cliente? Las facturas asociadas impedirán el borrado.</string>
+
+    <!-- Productos -->
+    <string name="productos_titulo">Productos</string>
+    <string name="producto_nuevo">Nuevo producto</string>
+    <string name="producto_editar">Editar producto</string>
+    <string name="referencia">Referencia</string>
+    <string name="codigo_barras">Código de barras</string>
+    <string name="importe_base">Precio sin IVA (€)</string>
+    <string name="tipo_iva">Tipo de IVA</string>
+    <string name="activo">Activo</string>
+    <string name="producto_guardado">Producto guardado.</string>
+    <string name="producto_eliminado">Producto eliminado.</string>
+    <string name="confirmar_eliminar_producto">¿Eliminar este producto?</string>
+
+    <!-- Emitir -->
+    <string name="emitir_titulo">Emitir factura</string>
+    <string name="cliente">Cliente</string>
+    <string name="elegir_cliente">Elegir cliente</string>
+    <string name="fecha_emision">Fecha de emisión</string>
+    <string name="lineas">Líneas de factura</string>
+    <string name="anadir_linea">Añadir línea</string>
+    <string name="anadir_desde_producto">Añadir desde producto</string>
+    <string name="concepto">Concepto</string>
+    <string name="cantidad">Cantidad</string>
+    <string name="precio">Precio</string>
+    <string name="descuento">Dto. %</string>
+    <string name="iva_pct">IVA %</string>
+    <string name="irpf">Retención IRPF %</string>
+    <string name="base_imponible">Base imponible</string>
+    <string name="total_iva">Total IVA</string>
+    <string name="total_factura">Total factura</string>
+    <string name="total_a_pagar">Total a pagar</string>
+    <string name="estado_cobro_inicial">Estado de cobro</string>
+    <string name="cobrada_total">Cobrada totalmente</string>
+    <string name="cobrada_parcial">Cobrada parcialmente</string>
+    <string name="no_cobrada">No cobrada</string>
+    <string name="importe_cobrado">Importe cobrado (€)</string>
+    <string name="forma_pago">Forma de pago</string>
+    <string name="emitir_btn">Emitir factura y generar PDF</string>
+    <string name="factura_emitida">Factura emitida correctamente.</string>
+    <string name="falta_cliente">Selecciona un cliente.</string>
+    <string name="falta_lineas">Añade al menos una línea.</string>
+
+    <!-- Facturas -->
+    <string name="facturas_titulo">Facturas emitidas</string>
+    <string name="filtro_todas">Todas</string>
+    <string name="filtro_pendientes">Pendientes</string>
+    <string name="filtro_parciales">Parciales</string>
+    <string name="filtro_pagadas">Pagadas</string>
+    <string name="pendiente_total">Pendiente total de cobro: %1$s</string>
+    <string name="factura_detalle">Factura</string>
+    <string name="ver_pdf">Ver PDF</string>
+    <string name="compartir_pdf">Compartir PDF</string>
+    <string name="registrar_cobro">Registrar cobro</string>
+    <string name="anular_factura">Anular factura</string>
+    <string name="confirmar_anular">¿Anular esta factura? Esta acción no se puede deshacer.</string>
+    <string name="factura_anulada">Factura anulada.</string>
+    <string name="sin_pdf">El PDF todavía no está generado.</string>
+    <string name="no_pdf_app">No hay ninguna aplicación para abrir PDFs.</string>
+
+    <!-- Cobros -->
+    <string name="cobros_titulo">Cobros</string>
+    <string name="importe">Importe (€)</string>
+    <string name="fecha_cobro">Fecha del cobro</string>
+    <string name="nota">Nota</string>
+    <string name="cobro_registrado">Cobro registrado.</string>
+    <string name="importe_invalido">El importe debe ser un número mayor que cero.</string>
+    <string name="importe_mayor_pendiente">El importe no puede ser mayor que el pendiente.</string>
+    <string name="estado_pagada">Pagada</string>
+    <string name="estado_parcial">Parcial</string>
+    <string name="estado_pendiente">Pendiente</string>
+    <string name="estado_anulada">Anulada</string>
+
+    <!-- Backup -->
+    <string name="backup_titulo">Copias de seguridad y datos</string>
+    <string name="crear_backup">Crear copia de seguridad</string>
+    <string name="restaurar_backup">Restaurar copia de seguridad</string>
+    <string name="exportar_csv">Exportar registros de facturación (CSV)</string>
+    <string name="compartir_csv">Compartir CSV</string>
+    <string name="backup_creado">Copia de seguridad creada.</string>
+    <string name="backup_restaurado">Copia restaurada. La aplicación se reiniciará.</string>
+    <string name="confirmar_restaurar">Se sobrescribirán los datos actuales. ¿Continuar?</string>
+    <string name="sin_backups">No hay copias de seguridad.</string>
+    <string name="csv_exportado">Registros exportados.</string>
+</resources>

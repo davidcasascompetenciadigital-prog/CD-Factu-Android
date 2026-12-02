@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string-array name="estados_cobro">
+        <item>No cobrada</item>
+        <item>Cobrada parcialmente</item>
+        <item>Cobrada totalmente</item>
+    </string-array>
+
+    <string-array name="formas_pago">
+        <item>Transferencia</item>
+        <item>Efectivo</item>
+        <item>Tarjeta</item>
+        <item>Bizum</item>
+        <item>Cheque</item>
+        <item>Otro</item>
+    </string-array>
+
+    <string-array name="modos_verifactu">
+        <item>prueba</item>
+        <item>produccion</item>
+    </string-array>
+
+    <string-array name="facturas_filtro">
+        <item>Todas</item>
+        <item>Pendientes</item>
+        <item>Parciales</item>
+        <item>Pagadas</item>
+    </string-array>
+</resources>
