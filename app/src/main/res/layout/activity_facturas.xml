@@ -27,6 +27,37 @@
         android:entries="@array/facturas_filtro"
         android:paddingBottom="8dp" />
 
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:paddingBottom="8dp">
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_rectificativas"
+            style="@style/Widget.CDFactu.Button.Outlined"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Rectificativas" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_rectificadas"
+            style="@style/Widget.CDFactu.Button.Outlined"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Rectificadas" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btn_todas"
+            style="@style/Widget.CDFactu.Button.Outlined"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="Todas" />
+    </LinearLayout>
+
     <TextView
         android:id="@+id/lbl_pendiente"
         style="@style/CardSubtitle"

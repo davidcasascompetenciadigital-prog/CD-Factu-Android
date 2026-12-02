@@ -25,5 +25,7 @@
         <item>Pendientes</item>
         <item>Parciales</item>
         <item>Pagadas</item>
+        <item>Rectificativas</item>
+        <item>Rectificadas</item>
     </string-array>
 </resources>

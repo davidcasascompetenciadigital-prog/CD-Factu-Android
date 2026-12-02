@@ -65,6 +65,10 @@ public class FacturasActivity extends BaseActivity {
             public void onNothingSelected(AdapterView<?> parent) {
             }
         });
+
+        findViewById(R.id.btn_rectificativas).setOnClickListener(v -> spFiltro.setSelection(4));
+        findViewById(R.id.btn_rectificadas).setOnClickListener(v -> spFiltro.setSelection(5));
+        findViewById(R.id.btn_todas).setOnClickListener(v -> spFiltro.setSelection(0));
     }
 
     @Override
@@ -79,6 +83,8 @@ public class FacturasActivity extends BaseActivity {
             case 1: filtro = "no_cobrada"; break;
             case 2: filtro = "parcial"; break;
             case 3: filtro = "pagada"; break;
+            case 4: filtro = "rectificativas"; break;
+            case 5: filtro = "rectificadas"; break;
             default: filtro = "";
         }
         List<Factura> list = data.listFacturas(filtro, etBuscar.getText().toString());

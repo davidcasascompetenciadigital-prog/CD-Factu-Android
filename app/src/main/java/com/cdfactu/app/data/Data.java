@@ -296,8 +296,14 @@ public class Data {
                         + "FROM facturas f JOIN clientes c ON f.cliente_id=c.id WHERE 1=1");
         List<String> args = new ArrayList<>();
         if (filtroEstado != null && !filtroEstado.isEmpty()) {
-            sql.append(" AND f.estado_cobro=?");
-            args.add(filtroEstado);
+            if ("rectificativas".equals(filtroEstado)) {
+                sql.append(" AND f.factura_original_id IS NOT NULL");
+            } else if ("rectificadas".equals(filtroEstado)) {
+                sql.append(" AND f.estado='rectificada'");
+            } else {
+                sql.append(" AND f.estado_cobro=?");
+                args.add(filtroEstado);
+            }
         }
         if (query != null && !query.trim().isEmpty()) {
             sql.append(" AND (f.numero LIKE ? OR c.nombre LIKE ? OR c.apellidos LIKE ? OR c.empresa LIKE ?)");
