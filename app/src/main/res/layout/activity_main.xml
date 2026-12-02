@@ -92,7 +92,7 @@
             android:gravity="center"
             android:paddingTop="16dp"
             android:paddingBottom="8dp"
-            android:text="CD Factu 0.0.1 · Android"
+            android:text="CD Factu 0.0.2 · Android"
             android:textColor="@color/gray"
             android:textSize="12sp" />
     </LinearLayout>

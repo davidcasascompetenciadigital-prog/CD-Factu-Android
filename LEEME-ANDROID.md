@@ -9,24 +9,24 @@ seguridad / exportación CSV.
 
 | Archivo | Uso |
 |---|---|
-| `dist/CD-Factu-0.0.1-release.apk` | **Instalación normal** (firmado) |
-| `dist/CD-Factu-0.0.1-debug.apk` | Pruebas / depuración |
+| `dist/CD-Factu-0.0.2-release.apk` | **Instalación normal** (firmado) |
+| `dist/CD-Factu-0.0.2-debug.apk` | Pruebas / depuración |
 
 - Paquete: `com.cdfactu.app`
-- Versión: `0.0.1` (versionCode 1)
+- Versión: `0.0.2` (versionCode 1)
 - Android mínimo: 7.0 (API 24) · objetivo: Android 14 (API 34)
 - Firma release: APK Signature Scheme v2, alias `cdfactu`
 
 ### Instalar en el móvil
 
-1. Copia `CD-Factu-0.0.1-release.apk` al teléfono.
+1. Copia `CD-Factu-0.0.2-release.apk` al teléfono.
 2. Abre el archivo y permite "Instalar apps desconocidas" para el explorador.
 3. Si ya había una versión anterior con otra firma, desinstálala primero.
 
 También se puede instalar por cable:
 
 ```bash
-adb install -r "dist/CD-Factu-0.0.1-release.apk"
+adb install -r "dist/CD-Factu-0.0.2-release.apk"
 ```
 
 ## Compilar de nuevo
