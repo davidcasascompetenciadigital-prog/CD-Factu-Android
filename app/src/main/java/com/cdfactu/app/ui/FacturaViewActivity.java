@@ -293,6 +293,20 @@ public class FacturaViewActivity extends BaseActivity {
             Dialogs.error(this, "Solo se pueden rectificar facturas emitidas.");
             return;
         }
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("Motivos legales de rectificación (VeriFactu)")
+                .setMessage("R1 - Error fundado en derecho o causas del art. 80 LIVA (descuentos posteriores, devoluciones, IVA mal aplicado, etc.).\n"
+                        + "R2 - Cliente en concurso de acreedores.\n"
+                        + "R3 - Crédito incobrable (tras plazos y reclamación legales).\n"
+                        + "R4 - Resto de casos (datos no monetarios erróneos, otras causas).\n"
+                        + "R5 - Rectificación de una factura simplificada (ticket).\n\n"
+                        + "Método: por sustitución (S) reemplaza la original completa; por diferencias (I) solo registra el ajuste.")
+                .setPositiveButton("Continuar", (d, w) -> dialogoRectificarCodigo())
+                .setNegativeButton(R.string.cancelar, null)
+                .show();
+    }
+
+    private void dialogoRectificarCodigo() {
         final String[] codigos = {
                 "R1 - Error fundado en derecho / art. 80 LIVA",
                 "R2 - Concurso de acreedores",
