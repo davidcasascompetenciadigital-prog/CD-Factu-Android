@@ -5,6 +5,9 @@ para autónomos y micropymes con Verifactu integrado. Esta es la **versión 0.0.
 automáticas desde GitHub (descarga e instalación integradas). La v0.0.1 fue
 **probada en dispositivo Android real y funcionando correctamente**.
 
+
+![Captura de CD Factu en Android](screenshots/cdfactu-android.jpg)
+
 ## Características
 
 - Empresa (datos fiscales, logotipo, modo Verifactu, recargo de equivalencia).
