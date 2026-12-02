@@ -32,9 +32,9 @@ adb install -r "dist/CD-Factu-0.0.2-release.apk"
 ## Compilar de nuevo
 
 ```bash
-export JAVA_HOME=/home/houses/.jdks/temurin-17
-export ANDROID_HOME=/home/houses/Android/Sdk
-/home/houses/.gradle-dist/gradle-8.7/bin/gradle assembleDebug assembleRelease
+export JAVA_HOME=/ruta/a/tu/jdk17
+export ANDROID_HOME=/ruta/a/tu/android-sdk
+gradle  # o /ruta/a/gradle-8.7/bin/gradle assembleDebug assembleRelease
 ```
 
 Salidas: `app/build/outputs/apk/debug/` y `app/build/outputs/apk/release/`.
