@@ -115,6 +115,10 @@
     <string name="compartir_pdf">Compartir PDF</string>
     <string name="registrar_cobro">Registrar cobro</string>
     <string name="anular_factura">Anular factura</string>
+    <string name="rectificar_factura">Rectificar factura</string>
+    <string name="confirmar_rectificar">¿Emitir una factura rectificativa de esta factura?</string>
+    <string name="factura_rectificada">Factura rectificada.</string>
+    <string name="rectificativa_emitida">Factura rectificativa emitida.</string>
     <string name="confirmar_anular">¿Anular esta factura? Esta acción no se puede deshacer.</string>
     <string name="factura_anulada">Factura anulada.</string>
     <string name="sin_pdf">El PDF todavía no está generado.</string>

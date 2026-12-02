@@ -446,6 +446,13 @@ public class Data {
         int idxTP = c.getColumnIndex("total_a_pagar");
         f.totalAPagar = (idxTP >= 0 && !c.isNull(idxTP)) ? c.getDouble(idxTP) : f.totalFactura - f.irpfImporte;
         f.recargoImporte = doublev(c, "recargo_importe");
+        int idxOrig = c.getColumnIndex("factura_original_id");
+        if (idxOrig >= 0 && !c.isNull(idxOrig)) f.facturaOriginalId = c.getLong(idxOrig);
+        f.motivoRectificacion = str(c, "motivo_rectificacion");
+        f.tipoRectificativa = str(c, "tipo_rectificativa");
+        if (f.tipoRectificativa.isEmpty()) f.tipoRectificativa = null;
+        f.metodoRectificativa = str(c, "metodo_rectificativa");
+        if (f.metodoRectificativa.isEmpty()) f.metodoRectificativa = null;
         return f;
     }
 
@@ -524,6 +531,12 @@ public class Data {
             v.put("irpf_importe", f.irpfImporte);
             v.put("total_a_pagar", f.totalAPagar);
             v.put("recargo_importe", f.recargoImporte);
+            if (f.facturaOriginalId != null && f.facturaOriginalId > 0) {
+                v.put("factura_original_id", f.facturaOriginalId);
+            }
+            if (f.motivoRectificacion != null) v.put("motivo_rectificacion", f.motivoRectificacion);
+            if (f.tipoRectificativa != null) v.put("tipo_rectificativa", f.tipoRectificativa);
+            if (f.metodoRectificativa != null) v.put("metodo_rectificativa", f.metodoRectificativa);
             v.put("creado_en", Formats.now());
             long facturaId = db.insertOrThrow("facturas", null, v);
 
@@ -563,7 +576,9 @@ public class Data {
 
             ContentValues rv = new ContentValues();
             rv.put("factura_id", facturaId);
-            rv.put("tipo", "alta");
+            String tipoRegistro = (f.facturaOriginalId != null && f.facturaOriginalId > 0)
+                    ? "rectificacion" : "alta";
+            rv.put("tipo", tipoRegistro);
             rv.put("numero_factura", numero);
             rv.put("fecha_emision", fecha);
             rv.put("nif_emisor", nifEmisor);
@@ -586,6 +601,13 @@ public class Data {
                 cv.put("nota", co.nota);
                 cv.put("creado_en", Formats.now());
                 db.insertOrThrow("cobros", null, cv);
+            }
+
+            if (f.facturaOriginalId != null && f.facturaOriginalId > 0) {
+                ContentValues ov = new ContentValues();
+                ov.put("estado", "rectificada");
+                db.update("facturas", ov, "id=? AND estado='emitida'",
+                        new String[]{String.valueOf(f.facturaOriginalId)});
             }
 
             db.setTransactionSuccessful();

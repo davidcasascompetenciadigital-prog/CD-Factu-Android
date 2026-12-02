@@ -47,6 +47,10 @@ public class EmitirActivity extends BaseActivity {
     private final List<LineRow> filas = new ArrayList<>();
     private final List<TipoIva> tiposIva = new ArrayList<>();
 
+    // Modo rectificativa
+    private long rectOriginalId = 0;
+    private String rectCodigo = null, rectMetodo = null, rectMotivo = null;
+
     private TextView lblCliente, lblBase, lblIva, lblTotal, lblRecargo, lblIrpf, lblPagar;
     private LinearLayout rowRecargo, rowIrpf, cobroExtra, linesContainer;
     private EditText etFecha, etIrpf, etImporteCobro, etFechaCobro;
@@ -64,9 +68,19 @@ public class EmitirActivity extends BaseActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_emitir);
-        setTitleBar(getString(R.string.emitir_titulo));
         data = new Data(this);
         tiposIva.addAll(data.getTiposIva());
+
+        rectOriginalId = getIntent().getLongExtra("rect_original_id", 0);
+        rectCodigo = getIntent().getStringExtra("rect_codigo");
+        rectMetodo = getIntent().getStringExtra("rect_metodo");
+        rectMotivo = getIntent().getStringExtra("rect_motivo");
+
+        if (rectOriginalId > 0) {
+            setTitleBar(getString(R.string.rectificar_factura));
+        } else {
+            setTitleBar(getString(R.string.emitir_titulo));
+        }
 
         lblCliente = findViewById(R.id.lbl_cliente);
         lblBase = findViewById(R.id.lbl_base);
@@ -115,7 +129,36 @@ public class EmitirActivity extends BaseActivity {
         findViewById(R.id.btn_add_producto).setOnClickListener(v -> elegirProducto());
         btnEmitir.setOnClickListener(v -> emitir());
 
-        addLinea(null);
+        if (rectOriginalId > 0) {
+            Factura orig = data.getFactura(rectOriginalId);
+            if (orig != null) {
+                clienteId = orig.clienteId;
+                cliente = data.getCliente(clienteId);
+                if (cliente != null) {
+                    lblCliente.setText(cliente.nombreMostrar()
+                            + (cliente.dniCif.isEmpty() ? "" : " · " + cliente.dniCif));
+                }
+                linesContainer.removeAllViews();
+                filas.clear();
+                for (LineaFactura l : orig.lineas) {
+                    addLinea(null);
+                    LineRow row = filas.get(filas.size() - 1);
+                    row.concepto.setText(l.concepto);
+                    row.cantidad.setText(Formats.pct(l.cantidad));
+                    row.precio.setText(Formats.moneyPlain(l.importeBase));
+                    row.dto.setText(Formats.pct(l.descuento));
+                    row.iva.setText(Formats.pct(l.porcentajeIva));
+                    row.productoId = l.productoId;
+                    row.tipoIvaId = l.tipoIvaId;
+                }
+                if (orig.lineas.isEmpty()) addLinea(null);
+                if (orig.irpfPorcentaje > 0) etIrpf.setText(Formats.pct(orig.irpfPorcentaje));
+            } else {
+                addLinea(null);
+            }
+        } else {
+            addLinea(null);
+        }
         recalcular();
     }
 
@@ -298,6 +341,13 @@ public class EmitirActivity extends BaseActivity {
             f.lineas.add(l);
         }
         f.irpfPorcentaje = Formats.parse(txt(etIrpf));
+        if (rectOriginalId > 0) {
+            f.serie = "R";
+            f.facturaOriginalId = rectOriginalId;
+            f.motivoRectificacion = rectMotivo;
+            f.tipoRectificativa = rectCodigo;
+            f.metodoRectificativa = rectMetodo;
+        }
         f.recalcularTotales();
         return f;
     }

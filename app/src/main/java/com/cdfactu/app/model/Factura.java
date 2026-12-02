@@ -32,6 +32,8 @@ public class Factura {
     public String hashAnterior = null;
     public Long facturaOriginalId = null;
     public String motivoRectificacion = null;
+    public String tipoRectificativa = null;   // R1..R5
+    public String metodoRectificativa = null; // S / I
     // Campos transitorios (no persistidos directamente)
     public String qrPayload = "";
 

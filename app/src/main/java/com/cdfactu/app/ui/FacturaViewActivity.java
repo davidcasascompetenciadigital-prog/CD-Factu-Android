@@ -1,5 +1,6 @@
 package com.cdfactu.app.ui;
 
+import android.content.Intent;
 import android.graphics.Bitmap;
 import android.graphics.drawable.GradientDrawable;
 import android.os.Bundle;
@@ -38,7 +39,7 @@ public class FacturaViewActivity extends BaseActivity {
             lblRecargo, lblIrpf, lblPagar, lblPendiente, lblHash;
     private LinearLayout rowRecargo, rowIrpf, linesContainer, cobrosContainer;
     private ImageView imgQr;
-    private View btnCobro, btnAnular;
+    private View btnCobro, btnAnular, btnRectificar;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -66,11 +67,13 @@ public class FacturaViewActivity extends BaseActivity {
         imgQr = findViewById(R.id.img_qr);
         btnCobro = findViewById(R.id.btn_cobro);
         btnAnular = findViewById(R.id.btn_anular);
+        btnRectificar = findViewById(R.id.btn_rectificar);
 
         findViewById(R.id.btn_pdf).setOnClickListener(v -> verPdf());
         findViewById(R.id.btn_share).setOnClickListener(v -> compartirPdf());
         btnCobro.setOnClickListener(v -> dialogoCobro());
         btnAnular.setOnClickListener(v -> anular());
+        btnRectificar.setOnClickListener(v -> dialogoRectificar());
     }
 
     @Override
@@ -114,6 +117,9 @@ public class FacturaViewActivity extends BaseActivity {
         if (anulada) {
             etiqueta = "Anulada";
             color = 0xFF9E9E9E;
+        } else if ("rectificada".equals(factura.estado)) {
+            etiqueta = "Rectificada";
+            color = 0xFF1565C0;
         } else if ("pagada".equals(factura.estadoCobro)) {
             etiqueta = "Pagada";
             color = 0xFF2E7D32;
@@ -130,6 +136,14 @@ public class FacturaViewActivity extends BaseActivity {
         }
         btnCobro.setVisibility(anulada ? View.GONE : View.VISIBLE);
         btnAnular.setVisibility(anulada ? View.GONE : View.VISIBLE);
+        btnRectificar.setVisibility(anulada ? View.GONE : View.VISIBLE);
+        btnRectificar.setEnabled(!anulada && !"rectificada".equals(factura.estado));
+        if ("rectificada".equals(factura.estado)) {
+            btnRectificar.setVisibility(View.GONE);
+        }
+        if (factura.facturaOriginalId != null && factura.facturaOriginalId > 0) {
+            lblHash.setText(lblHash.getText() + "  ·  Rectificativa de factura #" + factura.facturaOriginalId);
+        }
 
         linesContainer.removeAllViews();
         LayoutInflater inf = LayoutInflater.from(this);
@@ -269,6 +283,52 @@ public class FacturaViewActivity extends BaseActivity {
                     } else {
                         Dialogs.error(this, "No se pudo registrar el cobro.");
                     }
+                })
+                .setNegativeButton(R.string.cancelar, null)
+                .show();
+    }
+
+    private void dialogoRectificar() {
+        if (factura == null || !"emitida".equals(factura.estado)) {
+            Dialogs.error(this, "Solo se pueden rectificar facturas emitidas.");
+            return;
+        }
+        final String[] codigos = {
+                "R1 - Error fundado en derecho / art. 80 LIVA",
+                "R2 - Concurso de acreedores",
+                "R3 - Crédito incobrable",
+                "R4 - Resto de casos",
+                "R5 - Rectificativa de factura simplificada"
+        };
+        final String[] codVals = {"R1", "R2", "R3", "R4", "R5"};
+        new MaterialAlertDialogBuilder(this)
+                .setTitle("Tipo de rectificativa")
+                .setItems(codigos, (d, which) -> {
+                    final String codigo = codVals[which];
+                    new MaterialAlertDialogBuilder(this)
+                            .setTitle("Método de rectificación")
+                            .setItems(new String[]{"Por sustitución (S)", "Por diferencias (I)"}, (d2, which2) -> {
+                                final String metodo = (which2 == 0) ? "S" : "I";
+                                EditText et = new EditText(this);
+                                et.setHint("Motivo de la rectificación");
+                                new MaterialAlertDialogBuilder(this)
+                                        .setTitle("Motivo")
+                                        .setView(et)
+                                        .setPositiveButton("Continuar", (d3, w3) -> {
+                                            String motivo = et.getText() == null ? "" : et.getText().toString().trim();
+                                            if (motivo.isEmpty()) motivo = "Rectificación";
+                                            Intent i = new Intent(this, EmitirActivity.class);
+                                            i.putExtra("rect_original_id", factura.id);
+                                            i.putExtra("rect_codigo", codigo);
+                                            i.putExtra("rect_metodo", metodo);
+                                            i.putExtra("rect_motivo", motivo);
+                                            startActivity(i);
+                                        })
+                                        .setNegativeButton(R.string.cancelar, null)
+                                        .show();
+                            })
+                            .setNegativeButton(R.string.cancelar, null)
+                            .show();
                 })
                 .setNegativeButton(R.string.cancelar, null)
                 .show();

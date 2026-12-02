@@ -72,6 +72,8 @@ public class DbHelper extends SQLiteOpenHelper {
         ensureColumn(db, "facturas", "irpf_importe", "REAL DEFAULT 0");
         ensureColumn(db, "facturas", "total_a_pagar", "REAL");
         ensureColumn(db, "facturas", "recargo_importe", "REAL DEFAULT 0");
+        ensureColumn(db, "facturas", "tipo_rectificativa", "TEXT");
+        ensureColumn(db, "facturas", "metodo_rectificativa", "TEXT");
         ensureColumn(db, "empresa", "verifactu_mode", "TEXT DEFAULT 'prueba'");
         ensureColumn(db, "empresa", "verifactu_enabled", "INTEGER DEFAULT 0");
         ensureColumn(db, "empresa", "registro_mercantil", "TEXT");
