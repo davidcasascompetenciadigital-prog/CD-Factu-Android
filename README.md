@@ -1,9 +1,8 @@
 # CD Factu · Android
 
 Port nativo a Android (Java + SQLite) de **CD Factu**, el programa de facturación
-para autónomos y micropymes con Verifactu integrado. Esta es la **versión 0.0.1**
-inicial, **sin probar en dispositivo físico** (solo compilada y verificada en
-emulador de arranque).
+para autónomos y micropymes con Verifactu integrado. Esta es la **versión 0.0.1**, **probada en dispositivo Android real y
+funcionando correctamente** (también compilada y verificada en emulador).
 
 ## Características
 
@@ -61,8 +60,7 @@ automáticamente las columnas que falten.
 
 ## Estado
 
-Versión `0.0.1` inicial, compilada y verificada en emulador de arranque, **sin
-pruebas en dispositivo físico**. Puede contener errores de interfaz o de flujo;
-reporta incidencias en el repositorio.
+Versión `0.0.1`, **probada en dispositivo Android real y funcionando
+correctamente**. Reporta incidencias en el repositorio.
 
 Más detalles en `LEEME-ANDROID.md`.
